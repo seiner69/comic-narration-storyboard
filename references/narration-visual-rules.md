@@ -3,7 +3,7 @@
 ## Narration
 
 - Use the requested viewpoint and natural, understandable Chinese prose. Read [narrative-craft.md](narrative-craft.md) for composition and emotional emphasis.
-- Choose a fitting opening rather than requiring every story to start with an identity contrast. Keep any approved baseline and spoiler/time-order constraints.
+- For newly written complete publication episodes, follow the first-sentence contrast rule in [SKILL.md, step 3](../SKILL.md#execute-and-verify), including its approved-opening, local-revision and factual-support exceptions. Contrast does not require an identity hook; keep spoiler/time-order constraints.
 - Write coherent conflict paragraphs; sentence length, commentary frequency and cutting rhythm are not fixed quotas.
 - Allow source-grounded psychological narration, contrast, metaphor, selective repetition, summary and lingering reactions. Do not make every line ornate or give every line a reversal.
 - Preserve dialogue that changes a relationship or decision. Remove redundant restatement, but retain background needed to understand the characters' actions.

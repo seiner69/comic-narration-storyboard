@@ -34,7 +34,7 @@ Write for the listener's experience, not as a report explaining the story's logi
    - Record the authoritative edition or reviewed library, allowed chapters and scene endpoint, output, protected versions and requested artifacts. Record resolution/extractor only when making images.
    - Read source art and dialogue in context. Confirm names, relationships, requests versus outcomes, and uncertain pronouns. Do not fill gaps from old scripts, references or later chapters.
    - Keep statements, beliefs and narrator-established facts distinct. Explicitly attribute a character's sweeping judgment, including rhetorical questions; retain uncertainty when the source cannot establish who started a conflict or what decision was reached.
-   - Hash protected inputs. Preserve an explicitly approved opening unless the user authorizes changes or a factual error is found.
+   - Hash protected inputs. Preserve an explicitly approved opening unless the user authorizes changes. If a factual error is found in it, flag the error and request confirmation before replacing the opening.
 
 2. Understand before composing.
    - Establish who wants what, what pressure or misunderstanding obstructs them, and how responses change the situation. Keep unresolved facts separate from the prose.
@@ -42,9 +42,12 @@ Write for the listener's experience, not as a report explaining the story's logi
    - When using a reference, inspect the specified excerpt and explain the actual choice being transferred. Respect one-excerpt iterations; do not turn every task into a multi-video study.
 
 3. Write with selective emphasis.
+   - For a newly written, complete episode intended for publication, default to one concrete, source-grounded high-contrast first sentence unless the user chooses another opening style. Contrast this episode's actual expectations and outcomes, or appearances and circumstances; avoid generic reflections and stock identity labels. Keep it to one sentence, with no fixed character count or assumed speaking rate.
+   - Enter the story immediately afterward, without expanding the opening into a preview paragraph. Do not invent facts, false temporal relationships or material outside the agreed spoiler boundary. Clearly signal a return from a permitted flashforward. If no factual contrast fits, enter a concrete conflict instead and briefly note the reason outside the narration.
+   - This opening default does not authorize replacing an approved opening or adding an opening during a local passage revision. Make those changes only when requested. It governs the first sentence, not the body's sentence lengths or frequency of reversals.
    - Action → result → reaction → obstacle is a continuity diagnostic, not a sentence template or a compulsory order for every paragraph.
    - Allow contrast, psychological paraphrase, figurative language, suspense, callbacks, dialogue, summary and scene expansion where they serve this story. Leave ordinary transitions plain; let pivotal words or reactions land.
-   - Do not impose fixed sentence lengths, action-to-commentary ratios, reversals per line, or a compulsory identity hook. Respect the chosen viewpoint, spoiler limit and any approved baseline.
+   - Do not impose fixed sentence lengths throughout the body, action-to-commentary ratios, reversals per line, or a compulsory identity hook. The opening contrast need not involve identity. Respect the chosen viewpoint, spoiler limit and any approved baseline.
    - Keep essential causal/relationship information even when it cannot be proven by one isolated image. Do not pad for duration.
    - After an effective action or line, remove a following summary if it adds no understanding, expectation or emotional change. Preserve repetition that changes meaning, such as contrasting an earlier plea with a later inability to answer; do not erase all lingering reactions in the name of speed.
    - Preserve source-supported unflattering grievances. Do not turn material resentment into pure concern, add vindication for the focal character, or force a hero/villain judgment to simplify the conflict.

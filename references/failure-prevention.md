@@ -2,7 +2,7 @@
 
 | Failure or correction | Preventive rule |
 |---|---|
-| Opening was analytical, indirect or emotionally flat | Enter a concrete conflict, cost or expectation appropriate to this story; do not force an identity hook or rewrite an approved opening. |
+| Opening was analytical, indirect or emotionally flat | For a new complete publication episode, apply the one-sentence factual-contrast default and its exceptions in [SKILL.md, step 3](../SKILL.md#execute-and-verify). Do not stretch it into a preview paragraph, force an identity hook, replace an approved opening or add a hook to a local revision without a request. |
 | Reference copy sounded too close to the ASR script | Transfer narrative functions such as information timing, viewpoint, dialogue selection and emotional contrast, not signature wording or plot facts. Reconfirm every name, event and relation from the comic. |
 | Script missed the nominal duration | Report the honest duration. Never add repeated explanation just to meet minutes. |
 | Two frames showed the same subject without a reason | Record the purpose of reuse, vary a legitimate motion phase and cap the exact panel at three displays. |
