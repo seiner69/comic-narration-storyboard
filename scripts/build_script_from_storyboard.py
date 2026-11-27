@@ -27,6 +27,10 @@ def read_rows(path: Path, *, file_order: bool = False) -> list[dict[str, str]]:
 
 
 def build(storyboard: Path, output: Path, *, paragraphs: bool = False, file_order: bool = False) -> int:
+    if storyboard.resolve() == output.resolve() or (
+        output.exists() and storyboard.samefile(output)
+    ):
+        raise ValueError("Output must not refer to the input CSV")
     rows = read_rows(storyboard, file_order=file_order)
     if not file_order:
         orders = [int(row["order"]) for row in rows]

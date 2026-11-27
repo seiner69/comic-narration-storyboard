@@ -139,6 +139,62 @@ class ScriptBuilderTests(unittest.TestCase):
         build(self.board, self.script, paragraphs=True, file_order=True)
         self.assertEqual(self.script.read_bytes(), '甲。\n\n乙。\n'.encode('utf-8'))
 
+    def test_input_cannot_be_output_in_any_mode(self):
+        for paragraphs in (False, True):
+            for file_order in (False, True):
+                with self.subTest(paragraphs=paragraphs, file_order=file_order):
+                    self.write_rows([{'narration': 'Synthetic input.'}] if file_order
+                                    else [{'order': 1, 'narration': 'Synthetic input.'}],
+                                    fields=['narration'] if file_order else None)
+                    before = self.board.read_bytes()
+                    with self.assertRaisesRegex(ValueError, 'input CSV'):
+                        build(self.board, self.board, paragraphs=paragraphs, file_order=file_order)
+                    self.assertEqual(self.board.read_bytes(), before)
+
+    def test_hard_link_to_input_cannot_be_output(self):
+        self.write_rows([{'order': 1, 'narration': 'Synthetic input.'}])
+        try:
+            self.script.hardlink_to(self.board)
+        except OSError as error:
+            self.skipTest(f'Hard links unavailable: {error}')
+        before = self.board.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'input CSV'):
+            build(self.board, self.script)
+        self.assertEqual(self.board.read_bytes(), before)
+        self.assertEqual(self.script.read_bytes(), before)
+
+    def test_symlink_to_input_cannot_be_output(self):
+        self.write_rows([{'order': 1, 'narration': 'Synthetic input.'}])
+        try:
+            self.script.symlink_to(self.board)
+        except (OSError, NotImplementedError) as error:
+            self.skipTest(f'Symbolic links unavailable: {error}')
+        before = self.board.read_bytes()
+        with self.assertRaisesRegex(ValueError, 'input CSV'):
+            build(self.board, self.script)
+        self.assertEqual(self.board.read_bytes(), before)
+        self.assertTrue(self.script.is_symlink())
+
+    def test_cli_rejects_input_alias_without_modifying_csv(self):
+        self.write_rows([{'order': 1, 'narration': 'Synthetic input.'}])
+        before = self.board.read_bytes()
+        result = subprocess.run(
+            [sys.executable, '-B', str(Path(__file__).with_name('build_script_from_storyboard.py')),
+             str(self.board), str(self.board), '--paragraphs'],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('input CSV', result.stderr)
+        self.assertEqual(self.board.read_bytes(), before)
+
+    def test_separate_existing_output_is_replaced_but_input_preserved(self):
+        self.write_rows([{'order': 1, 'narration': 'Synthetic input.'}])
+        before = self.board.read_bytes()
+        self.script.write_bytes(b'previous output')
+        build(self.board, self.script)
+        self.assertEqual(self.script.read_bytes(), b'Synthetic input.\n')
+        self.assertEqual(self.board.read_bytes(), before)
+
     def test_cli_paragraph_and_file_order_flags(self):
         self.write_rows([
             {'paragraph_id': 'P10', 'narration': '甲。\r乙。'},
